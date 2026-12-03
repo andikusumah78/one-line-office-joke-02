@@ -13,6 +13,11 @@ the gate — one single line, 1 to 200 characters, not blank.
 destination() picks the output directory from MAKEFUN_OUTPUT_DIR
 (default "/output"). write_line() writes the line and reads it back
 to prove the file on disk is exactly the line that was validated.
+
+The joke itself is a deadline that moved so often HR filed it as a
+remote worker: it never shows up in the office, it answers from
+elsewhere, and nobody can remember the last time anyone saw it in
+person. The twist needs no setup beyond the one line.
 """
 
 from pathlib import Path
@@ -27,6 +32,8 @@ MAX_CHARS = 200
 
 def validate(line):
     """Check the line against the gate: 1-200 chars, single line."""
+    # The gate counts characters, not bytes: a curly quote or an em dash
+    # would cost more than one byte but still a single character.
     if not line.strip():
         raise ValueError("line must not be only whitespace")
     if line != line.strip():
